@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="paczka.MainPage">
+
+    <ScrollView>
+        <Grid ColumnDefinitions="30,*,20,*,30"
+              RowDefinitions="9*,*">
+            
+            <Grid Grid.Column="1"
+                  Grid.Row="0"
+                  RowDefinitions="*,*"
+                  RowSpacing="5"
+                  >
+                <Border Grid.Row="0"
+                        Stroke="Black"
+                        StrokeThickness="2"                       
+                        Padding="16,8"
+                        Margin="0,20,0,0"
+                        
+                        > 
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="5,5,5,5" />
+                    </Border.StrokeShape>
+                    <Grid RowDefinitions="*,*,*"
+                          ColumnDefinitions="4,*"
+                        >
+                        <RadioButton Content="Cat" Grid.Column="1" Grid.Row="0"/>
+                        <RadioButton Content="Dog" Grid.Column="1" Grid.Row="1"/>
+                        <RadioButton Content="Elephant" Grid.Column="1" Grid.Row="2"/>
+
+
+                        
+
+                    </Grid>
+                </Border>
+                <Label Text="Rodzaj przesyłki" Grid.Row="0" HeightRequest="20" VerticalOptions="Start"
+       Margin="10" BackgroundColor="White" WidthRequest="105" HorizontalOptions="Start"/>
+
+                <Grid Grid.Row="1">
+                    
+                </Grid>
+                
+            </Grid>
+            <Border Grid.Column="3"
+                    Grid.Row="0"
+                    Stroke="Black"
+                    StrokeThickness="2"                       
+                    Padding="16,8" 
+                    Margin="0,20,0,0"
+                    >
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="5,5,5,5" />
+                </Border.StrokeShape>
+                <Grid 
+                    >
+
+                </Grid>
+            </Border>
+            <Label Text="Dane adresowe"
+                         Grid.Row="0" Grid.Column="3" HeightRequest="20" VerticalOptions="Start"
+                       Margin="10" BackgroundColor="White" WidthRequest="102" HorizontalOptions="Start"/>
+
+            <Button Margin="5"
+                    TextColor="Black"
+                    BackgroundColor="Silver"
+                    
+                Text="Zatwierdź" Grid.Column="1" Grid.ColumnSpan="3"
+                  Grid.Row="1"/>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

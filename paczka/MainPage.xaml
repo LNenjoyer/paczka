@@ -5,7 +5,7 @@
 
     <ScrollView>
         <Grid ColumnDefinitions="30,*,20,*,30"
-              RowDefinitions="9*,*">
+              RowDefinitions="9*,*,30">
             
             <Grid Grid.Column="1"
                   Grid.Row="0"
@@ -24,10 +24,12 @@
                     </Border.StrokeShape>
                     <Grid RowDefinitions="*,*,*"
                           ColumnDefinitions="4,*"
+                          
+                          
                         >
-                        <RadioButton Content="Cat" Grid.Column="1" Grid.Row="0"/>
-                        <RadioButton Content="Dog" Grid.Column="1" Grid.Row="1"/>
-                        <RadioButton Content="Elephant" Grid.Column="1" Grid.Row="2"/>
+                        <RadioButton x:Name="rad1" Value="1" Content="Pocztówka" Grid.Column="1" Grid.Row="0" IsChecked="True"/>
+                        <RadioButton x:Name="rad2" Value="2" Content="List" Grid.Column="1" Grid.Row="1"/>
+                        <RadioButton x:Name="rad3" Value="3" Content="Paczka" Grid.Column="1" Grid.Row="2"/>
 
 
                         
@@ -37,8 +39,14 @@
                 <Label Text="Rodzaj przesyłki" Grid.Row="0" HeightRequest="20" VerticalOptions="Start"
        Margin="10" BackgroundColor="White" WidthRequest="105" HorizontalOptions="Start"/>
 
-                <Grid Grid.Row="1">
-                    
+                <Grid Grid.Row="1"
+                      RowDefinitions="*,4*"
+                      ColumnDefinitions="*,*"
+                      
+                      >
+                    <Button Clicked="OnCounterClicked" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="Sprawdź cene" TextColor="Black" BackgroundColor="Silver"/>
+                    <Image x:Name="img" Grid.Row="1" Grid.Column="0" Source="pocztowka.png"/>
+                    <Label x:Name="cen" Grid.Row="1" Grid.Column="1" FontSize="Large" Text="Cena: 1zł" VerticalOptions="Center" HorizontalOptions="Center"/>
                 </Grid>
                 
             </Grid>
@@ -52,9 +60,14 @@
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="5,5,5,5" />
                 </Border.StrokeShape>
-                <Grid 
+                <Grid RowDefinitions="*,*,*,*,*,*"
                     >
-
+                    <Label FontSize="Large" Text="Ulica z numerem" Grid.Row="0"/>
+                    <Entry x:Name="uli" FontSize="Large" Grid.Row="1"/>
+                    <Label FontSize="Large" Text="Kod pocztowy" Grid.Row="2"/>
+                    <Entry Keyboard="Numeric" x:Name="kod" FontSize="Large" Grid.Row="3"/>
+                    <Label FontSize="Large" Text="Miasto" Grid.Row="4"/>
+                    <Entry x:Name="mia" FontSize="Large" Grid.Row="5"/>
                 </Grid>
             </Border>
             <Label Text="Dane adresowe"
@@ -64,10 +77,13 @@
             <Button Margin="5"
                     TextColor="Black"
                     BackgroundColor="Silver"
-                    
+                    Clicked="OnCounterClicked1"
                 Text="Zatwierdź" Grid.Column="1" Grid.ColumnSpan="3"
                   Grid.Row="1"/>
+            <Label x:Name="wiadom" Grid.Column="0" Grid.ColumnSpan="5"
+                  Grid.Row="2" HorizontalOptions="Center" VerticalOptions="Center"/>
         </Grid>
+        
     </ScrollView>
 
 </ContentPage>
